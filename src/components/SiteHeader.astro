@@ -1,0 +1,21 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const {current='home'}=Astro.props;
+---
+<header class="site-header shell">
+  <a class="brand-logo" href={base} aria-label="Simply AI home"><img src={`${base}assets/brand/simply-ai-logo.png`} width="246" height="58" alt="" /></a>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-open="false">
+    <a href={base} aria-current={current==='home'?'page':undefined}>Home</a>
+    <a href={`${base}resources/`} aria-current={current==='resources'?'page':undefined}>Resources</a>
+    <a href={`${base}about/`} aria-current={current==='about'?'page':undefined}>About Us</a>
+  </nav>
+</header>
+<script>
+  const toggle=document.querySelector<HTMLButtonElement>('.nav-toggle');const nav=document.querySelector<HTMLElement>('.site-nav');
+  const close=()=>{if(!toggle||!nav)return;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');nav.dataset.open='false';};
+  toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav!.dataset.open=String(open);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle?.getAttribute('aria-expanded')==='true'){close();toggle.focus();}});
+  nav?.addEventListener('click',e=>{if((e.target as HTMLElement).closest('a'))close();});
+  document.addEventListener('click',e=>{if(toggle&&nav&&!toggle.contains(e.target as Node)&&!nav.contains(e.target as Node))close();});
+</script>

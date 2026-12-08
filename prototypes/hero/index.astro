@@ -1,0 +1,23 @@
+---
+import HeroArtwork from '../../src/components/HeroArtwork.astro';
+import './lab.css';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Simply AI | Hero artwork study</title></head>
+<body><main class="lab">
+  <header class="lab-header"><p>Simply AI / Computational art laboratory</p><a href="/__experiments">Renderer comparison</a></header>
+  <div class="intro"><h1>Hero artwork study</h1><p>One field. Multiple ways of seeing.</p></div>
+  <div class="preview" data-preview data-size="desktop"><HeroArtwork/></div>
+  <div class="controls"><div class="motion"><button data-pause aria-pressed="false">Pause animation</button><button data-reset>Inspect stable frame</button></div><div class="sizes" role="group" aria-label="Preview width"><button data-size="desktop" aria-pressed="true">Full width</button><button data-size="mobile" aria-pressed="false">390px composition</button></div></div>
+  <div class="meta"><p><span data-status role="status">Static composition</span><br/>Seed 2718 · Stable frame 8.0s</p><p>Local prototype for visual review.<br/>Conceptual relationships, not a literal training sequence.</p></div>
+</main>
+<script>
+  import { mountArtwork } from '../../src/hero/controller';
+  const root=document.querySelector<HTMLElement>('[data-artwork]')!;
+  void mountArtwork(root);
+  document.querySelectorAll<HTMLButtonElement>('.sizes button').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelector<HTMLElement>('[data-preview]')!.dataset.size=button.dataset.size;
+    document.querySelectorAll('.sizes button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  }));
+</script>
+</body></html>

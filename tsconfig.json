@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", ".prototype-dist", "node_modules", "versions"],
+  "compilerOptions": { "noUncheckedIndexedAccess": true }
+}

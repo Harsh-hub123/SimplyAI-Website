@@ -1,0 +1,20 @@
+---
+import HeroArtwork from '../../src/components/HeroArtwork.astro';
+import './lab.css';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Simply AI | Renderer comparison</title></head>
+<body><main class="lab experiment">
+  <header class="lab-header"><p>Simply AI / Rendering experiment</p><a href="/__hero">Full artwork</a></header>
+  <div class="intro"><h1 data-title>Shared surface experiment</h1><p>Two folded meshes, one transparent plane and connected trajectories. Identical geometry and stable time.</p></div>
+  <nav class="experiment-links" aria-label="Rendering approach"><a href="/__experiments?renderer=canvas&still">Canvas 2D</a><a href="/__experiments?renderer=webgl&still">Three.js / WebGL</a></nav>
+  <HeroArtwork/>
+  <div class="controls"><div class="motion"><button data-pause>Pause animation</button><button data-reset>Inspect stable frame</button></div><span data-status role="status"></span></div>
+</main>
+<script>
+  import { mountArtwork } from '../../src/hero/controller';
+  const kind=new URLSearchParams(location.search).get('renderer')==='canvas'?'canvas':'webgl';
+  document.querySelector('[data-title]')!.textContent=kind==='canvas'?'Canvas 2D study':'Three.js / WebGL study';
+  void mountArtwork(document.querySelector<HTMLElement>('[data-artwork]')!,kind,true);
+</script>
+</body></html>

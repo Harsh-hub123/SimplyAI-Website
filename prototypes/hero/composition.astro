@@ -1,0 +1,17 @@
+---
+import HeroArtwork from '../../src/components/HeroArtwork.astro';
+import './lab.css';
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Simply AI | Hero composition preview</title></head>
+<body class="composition-page"><main class="composition-shell">
+  <div class="preview-note">Local hero composition study <a href="/__hero">Artwork study</a></div>
+  <section class="composition" aria-label="Homepage hero composition preview">
+    <div class="composition-copy">
+      <h1>Understand AI Engineering by Seeing <em>the Big Picture</em></h1>
+      <p>Go beyond learning concepts in isolation. Understand why each concept exists, how everything connects, and how to apply what you learn to real-world problems.</p>
+      <div class="composition-actions"><span class="primary-action">Explore Resources</span><span class="secondary-action">About Us</span></div>
+    </div>
+    <div class="composition-art"><HeroArtwork/></div>
+  </section>
+  <div class="composition-controls"><button data-pause aria-pressed="false">Pause animation</button><button data-reset>Inspect stable frame</button><span data-status role="status">Static composition</span></div>
+</main><script>import { mountArtwork } from '../../src/hero/controller';void mountArtwork(document.querySelector<HTMLElement>('[data-artwork]')!);</script></body></html>

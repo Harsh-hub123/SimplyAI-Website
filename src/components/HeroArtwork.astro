@@ -1,0 +1,13 @@
+---
+import { staticArtwork } from '../hero/static-svg';
+import { labels } from '../hero/scene';
+---
+<figure class="artwork" data-artwork data-ready="false" aria-label="A connected computational field" aria-describedby="art-description">
+  <svg class="fallback" viewBox="0 0 1000 700" aria-hidden="true"><g set:html={staticArtwork()} /></svg>
+  <canvas aria-hidden="true"></canvas>
+  <svg class="leaders" aria-hidden="true"></svg>
+  <div class="annotations" aria-hidden="true">
+    {labels.map((label,i)=><span class={`annotation annotation-${i}`}>{label.text}</span>)}
+  </div>
+  <figcaption id="art-description" class="sr-only">Layered green and ochre mathematical meshes connect through flowing trajectories and translucent computational planes. Annotations identify Mathematics, Data Representation, Model, Loss, Gradient and Optimization. This is a conceptual artwork, not a literal model architecture or training sequence.</figcaption>
+</figure>

@@ -1,0 +1,5 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';import SiteHeader from '../components/SiteHeader.astro';import SiteFooter from '../components/SiteFooter.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<SiteLayout title="About Us | Simply AI" description="The Simply AI About Us page is being prepared." noindex={true}><SiteHeader current="about"/><main id="main" class="placeholder shell"><h1>About Us</h1><p>This page is being prepared. More information about Simply AI will appear here when approved.</p><a href={base}>Return to Home</a></main><SiteFooter/></SiteLayout>

@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HeroArtwork from '../components/HeroArtwork.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<SiteLayout title="Simply AI | Understand AI Engineering" noindex={true}>
+  <SiteHeader current="home"/>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy"><h1 id="hero-title">Understand AI Engineering <span class="heading-phrase">by Seeing</span> <em>the Big Picture</em></h1><p>Go beyond learning concepts in isolation. Understand why each concept exists, how everything connects, and how to apply what you learn to real-world problems.</p><div class="actions"><a href={`${base}resources/`}>Explore Resources</a><a href={`${base}about/`}>About Us</a></div></div>
+      <div class="hero-art"><HeroArtwork/><button class="motion-control" data-pause aria-pressed="false" type="button">Pause animation</button><span class="sr-only" data-status role="status">Static composition</span></div>
+    </section>
+    <section class="problem shell" aria-labelledby="problem-title"><div class="problem-main"><p class="eyebrow">The Learning Problem</p><h2 id="problem-title">It's easy to learn concepts. But harder to see how they <em>fit together.</em></h2></div><p class="problem-copy">When AI concepts are learned in isolation, it becomes harder to understand how they work together, apply that knowledge and solve unfamiliar problems.</p></section>
+    <section class="approach shell" aria-labelledby="approach-title"><p class="eyebrow">The Simply AI Approach</p><h2 id="approach-title">Build a connected understanding, <em>step by step.</em></h2><div class="principles"><div class="principle"><span class="number" aria-hidden="true">01</span><div class="principle-text"><h3>First Principles</h3><p>Understand why each concept exists.</p></div></div><div class="principle"><span class="number" aria-hidden="true">02</span><div class="principle-text"><h3>Connected Learning</h3><p>See how concepts work together.</p></div></div><div class="principle"><span class="number" aria-hidden="true">03</span><div class="principle-text"><h3>Independent Thinking</h3><p>Apply your understanding to unfamiliar problems.</p></div></div></div></section>
+  </main>
+  <SiteFooter/>
+  <script>import {mountArtwork} from '../hero/controller';void mountArtwork(document.querySelector<HTMLElement>('[data-artwork]')!);</script>
+</SiteLayout>
